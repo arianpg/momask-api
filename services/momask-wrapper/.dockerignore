@@ -1,0 +1,19 @@
+.dockerignore
+node_modules
+dist
+coverage
+npm-debug.log*
+
+# Tests are not needed in the runtime image.
+src/**/*.test.ts
+src/**/__tests__
+
+# Local environment and generated outputs
+.env
+.env.*
+*.bvh
+*.vrma
+
+# Editor noise
+.DS_Store
+Thumbs.db

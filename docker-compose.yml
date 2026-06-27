@@ -1,0 +1,30 @@
+services:
+  momask-api:
+    build:
+      context: ./services/momask-api
+      dockerfile: Dockerfile
+    expose:
+      - "8000"
+    environment:
+      MOMASK_DEVICE: ${MOMASK_DEVICE:-cpu}
+      MOMASK_MODEL_ZIP_PATH: ${MOMASK_MODEL_ZIP_PATH:-/model-input/humanml3d_models.zip}
+    volumes:
+      - momask-cache:/app/cache
+      - ${MOMASK_MODEL_INPUT_DIR:-./model-input}:/model-input:ro
+
+  momask-wrapper:
+    build:
+      context: ./services/momask-wrapper
+      dockerfile: Dockerfile
+    ports:
+      - "${MOMASK_WRAPPER_PORT:-8002}:8000"
+    environment:
+      MOMASK_API_BASE_URL: http://momask-api:8000
+      WRAPPER_TOTAL_TIMEOUT_SEC: ${WRAPPER_TOTAL_TIMEOUT_SEC:-180}
+      WRAPPER_MOMASK_TIMEOUT_SEC: ${WRAPPER_MOMASK_TIMEOUT_SEC:-120}
+      WRAPPER_CONVERSION_TIMEOUT_SEC: ${WRAPPER_CONVERSION_TIMEOUT_SEC:-60}
+    depends_on:
+      - momask-api
+
+volumes:
+  momask-cache:

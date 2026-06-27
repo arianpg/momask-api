@@ -1,0 +1,24 @@
+.dockerignore
+.venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+__pycache__
+**/__pycache__
+*.py[cod]
+
+# Tests are not needed in the runtime image.
+tests
+
+# Runtime caches and downloaded model artifacts must be mounted/provided.
+cache
+models
+model-input
+
+# Local environment and generated outputs
+.env
+.env.*
+output.bvh
+output.vrma
+*.tmp.bvh
+*.tmp.vrma

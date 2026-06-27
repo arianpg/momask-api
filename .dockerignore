@@ -1,0 +1,31 @@
+.git
+.gitignore
+.dockerignore
+
+# Local dependencies/build outputs
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/coverage
+
+# Runtime caches and large local artifacts
+**/cache
+model-input
+models
+
+# Local environment and generated outputs
+.env
+.env.*
+test-output
+output.bvh
+output.vrma
+*.tmp.bvh
+*.tmp.vrma
+
+# Editor noise
+.DS_Store
+Thumbs.db
